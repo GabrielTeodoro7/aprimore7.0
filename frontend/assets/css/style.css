@@ -633,7 +633,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     margin-top: 30px
   }
   .hero-art {
-    min-height: 340px
+    min-height: 340px;
+    min-width: 0;
+    overflow: hidden;
+    overflow: clip
   }
   .progress-card {
     width: min(88%,335px);
