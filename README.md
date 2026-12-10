@@ -14,6 +14,17 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory frontend
 
 Abra `http://127.0.0.1:8080/` para revisar a apresentação. Para autenticação e painel com dados, use o procedimento Java/MySQL descrito em **Compilar e executar**. Não há URL de produção confirmada.
 
+### Apresentação estática (sem login)
+
+A [apresentação estática](landing/index.html) separa a divulgação da plataforma Java. Ela reutiliza os estilos, mas não carrega JavaScript de autenticação, painel, API ou dados de alunos.
+
+```bash
+python3 scripts/build_landing.py --output /tmp/aprimore-landing
+python3 -m http.server 8081 --bind 127.0.0.1 --directory /tmp/aprimore-landing
+```
+
+Abra `http://127.0.0.1:8081/`. Use uma pasta nova se repetir a compilação. Em **Actions → Landing estática**, os PRs conferem a montagem; a execução manual em `main` gera o artefato `aprimore-landing` para download. O workflow não configura nem publica GitHub Pages. O login continua disponível apenas no aplicativo Java configurado separadamente.
+
 ## Tecnologias utilizadas
 
 - **Java 25:** regras e processamento no servidor.

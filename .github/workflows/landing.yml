@@ -1,0 +1,35 @@
+name: Landing estática
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Verificar e montar apresentação isolada
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Montar somente os arquivos públicos
+        run: python3 scripts/build_landing.py --output "$RUNNER_TEMP/aprimore-landing"
+      - name: Conferir o conteúdo do pacote
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/aprimore-landing"
+          files="$(find . -type f -printf '%P\n' | sort)"
+          test "$files" = "$(printf '%s\n' assets/css/style.css index.html)"
+      - name: Disponibilizar prévia para download
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aprimore-landing
+          path: ${{ runner.temp }}/aprimore-landing/
+          if-no-files-found: error
+          retention-days: 7
