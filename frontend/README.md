@@ -4,7 +4,7 @@ Esta pasta contém os arquivos enviados ao navegador. A interface é feita com H
 
 ## Mapa rápido
 
-- `index.html`: login, cadastro e recuperação de acesso.
+- `index.html`: landing do projeto, login, cadastro e recuperação de acesso.
 - `dashboard.html`: estrutura do painel autenticado.
 - `assets/css/style.css`: estilos, layout, responsividade e estados visuais.
 - `assets/js/app.js`: comportamento da página de autenticação.

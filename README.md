@@ -4,6 +4,16 @@ Plataforma web de apoio à aprendizagem, criada para aproximar estudantes e educ
 
 > **Situação atual:** a versão principal do repositório já usa Java 25, Jakarta Servlet 6.1, MySQL/JDBC, HTML, CSS e JavaScript puro. A compilação e os testes automatizados passaram antes da mesclagem; a versão principal está sendo validada novamente. O sistema ainda precisa de testes integrados com banco de dados e servidor antes de ser considerado pronto para produção.
 
+## Apresentação do projeto
+
+A [landing do Aprimore](frontend/index.html) apresenta os recursos e reúne as entradas de login, cadastro e recuperação. É a página inicial do pacote WAR; não é uma demonstração hospedada no GitHub Pages. O Aprimore é um projeto educacional em evolução. A landing pode ser conferida visualmente com o comando abaixo, a partir da raiz do repositório:
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory frontend
+```
+
+Abra `http://127.0.0.1:8080/` para revisar a apresentação. Para autenticação e painel com dados, use o procedimento Java/MySQL descrito em **Compilar e executar**. Não há URL de produção confirmada.
+
 ## Tecnologias utilizadas
 
 - **Java 25:** regras e processamento no servidor.
@@ -33,7 +43,7 @@ flowchart LR
 ```text
 aprimore7.0/
 ├── frontend/                O que aparece no navegador
-│   ├── index.html           Login, cadastro e recuperação de acesso
+│   ├── index.html           Apresentação, login, cadastro e recuperação de acesso
 │   ├── dashboard.html       Painel após autenticação
 │   └── assets/
 │       ├── css/style.css    Aparência, layout e responsividade
