@@ -93,6 +93,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   color: var(--muted);
   font-size: 13px
 }
+.topbar nav a {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center
+}
 .topbar nav a:hover,.text-link:hover {
   color: var(--orange-light)
 }
@@ -608,10 +614,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     gap: 4px
   }
   .topbar nav a {
-    display: grid;
-    min-height: 44px;
-    align-items: center;
-    justify-items: center;
     text-align: center;
     border-radius: 8px;
     background: #ffffff08
