@@ -907,3 +907,96 @@ body.text-scale-large :is(p,li,label,input,textarea,select,button,a,small,dd,dt,
   .maze-board { grid-template-columns:repeat(5, min(14vw,42px)); }
   .maze-cell { width:min(14vw,42px); height:min(14vw,42px); }
 }
+
+
+/* Public presentation only: progressive, scroll-linked learning narrative.
+   No scripts, external assets, hidden content or animation on the workspace. */
+body:has(> main#conteudo-principal) .hero-art {
+  overflow: clip;
+  perspective: 1000px;
+}
+body:has(> main#conteudo-principal) .method-steps {
+  position: relative;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--line);
+}
+body:has(> main#conteudo-principal) .method-steps::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -2px;
+  width: 2px;
+  background: linear-gradient(var(--orange),var(--violet),var(--green));
+  transform-origin: top;
+}
+body:has(> main#conteudo-principal) .feature-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body:has(> main#conteudo-principal) .hero-art .orbit-one {
+      animation: aprimore-orbit-one linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    body:has(> main#conteudo-principal) .hero-art .orbit-two {
+      animation: aprimore-orbit-two linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    body:has(> main#conteudo-principal) .hero-art .progress-card {
+      animation: aprimore-camera linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    body:has(> main#conteudo-principal) .method-steps::before {
+      animation: aprimore-path linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 65%;
+    }
+    body:has(> main#conteudo-principal) .feature-icon {
+      animation: aprimore-icon linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes aprimore-orbit-one {
+  from { transform: rotate(-38deg) scale(.9); }
+  to { transform: rotate(18deg) scale(1.08); }
+}
+@keyframes aprimore-orbit-two {
+  from { transform: rotate(58deg) scale(.94); }
+  to { transform: rotate(4deg) scale(1.05); }
+}
+@keyframes aprimore-camera {
+  0% { transform: translateY(12px) rotateX(5deg); }
+  50% { transform: none; }
+  100% { transform: translateY(-12px) rotateX(-4deg); }
+}
+@keyframes aprimore-path {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes aprimore-icon {
+  from { transform: translateY(5px) scale(.94); }
+  to { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:has(> main#conteudo-principal) .feature-card {
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  body:has(> main#conteudo-principal) .feature-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(> main#conteudo-principal) .hero-art *,
+  body:has(> main#conteudo-principal) .feature-icon,
+  body:has(> main#conteudo-principal) .method-steps::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
